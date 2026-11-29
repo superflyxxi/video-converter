@@ -84,7 +84,7 @@ jobs:
       - run:
           name: Cache enviroment variables
           command: |
-            export CACHE_ROOT_IMAGE="${PRIVATE_DOCKER_REGISTRY}/${CIRCLE_PROJECT_REPONAME}"
+            export CACHE_ROOT_IMAGE="${PRIVATE_DOCKER_REGISTRY}/${PRIVATE_DOCKER_ORG}/${CIRCLE_PROJECT_REPONAME}"
             export CACHE_FROM_IMAGES="${CACHE_ROOT_IMAGE}:parent-latest ${CACHE_FROM_IMAGES}"
             export TEST_CACHE_FROM_IMAGES="${CACHE_ROOT_IMAGE}:test-latest ${TEST_CACHE_FROM_IMAGES}"
             export PRIMARY_DOCKER_TAG=$(cat /tmp/workspace/short_version.txt)
@@ -158,6 +158,10 @@ jobs:
         description: The registry envirnment variable to use to publish docker images.
         type: string
         default: docker.io
+      docker-org-env:
+        description: The docker registry org env variable to use.
+        type: string
+        default: DOCKER_ORG
       docker-username-env:
         description: The docker registry username env variable to use.
         type: string
@@ -190,11 +194,7 @@ jobs:
             else
               echo "export TEST_DOCKER_TAG=test-${PRIMARY_DOCKER_TAG}" >> ${BASH_ENV}
             fi
-            if [[ "private" == << parameters.registry-type >> ]]; then
-              echo "export FINAL_IMAGE_NAME=${CIRCLE_PROJECT_REPONAME}" >> ${BASH_ENV}
-            else
-              echo "export FINAL_IMAGE_NAME=${<< parameters.docker-username-env >>}/${CIRCLE_PROJECT_REPONAME}" >> ${BASH_ENV}
-            fi
+            echo "export FINAL_IMAGE_NAME=${<< parameters.docker-org-env >>}/${CIRCLE_PROJECT_REPONAME}" >> ${BASH_ENV}
       - docker/check:
           registry: ${<< parameters.registry-env >>}
           docker_password: << parameters.docker-password-env >>
@@ -226,7 +226,7 @@ jobs:
                 image: ${FINAL_IMAGE_NAME}
                 tag: parent-latest
       - docker/push:
-          step_name: Pushing image to desired repo
+          step_name: Pushing main image to desired repo
           registry: ${<< parameters.registry-env >>}
           image: ${FINAL_IMAGE_NAME}
           tag: ${DOCKER_TAGS}
@@ -357,6 +357,7 @@ workflows:
           context: default
           registry-type: private
           registry-env: PRIVATE_DOCKER_REGISTRY
+          docker-org-env: PRIVATE_DOCKER_ORG
           docker-username-env: PRIVATE_DOCKER_USERNAME
           docker-password-env: PRIVATE_DOCKER_PASSWORD
           requires:
@@ -369,6 +370,7 @@ workflows:
           name: publish-docker-ghcr
           context: default
           registry-env: GHCR_REGISTRY
+          docker-org-env: GHCR_ORG
           docker-username-env: GHCR_USERNAME
           docker-password-env: GHCR_TOKEN
           requires:
@@ -381,6 +383,7 @@ workflows:
           name: publish-docker-hub
           context: default
           registry-env: DOCKER_IO_REGISTRY
+          docker-org-env: DOCKER_IO_ORG
           docker-username-env: DOCKER_IO_USERNAME
           docker-password-env: DOCKER_IO_PASSWORD
           requires:
