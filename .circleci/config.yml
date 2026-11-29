@@ -87,18 +87,8 @@ jobs:
             export CACHE_ROOT_IMAGE="${PRIVATE_DOCKER_REGISTRY}/${PRIVATE_DOCKER_ORG}/${CIRCLE_PROJECT_REPONAME}"
             export CACHE_FROM_IMAGES="${CACHE_ROOT_IMAGE}:parent-latest ${CACHE_FROM_IMAGES}"
             export TEST_CACHE_FROM_IMAGES="${CACHE_ROOT_IMAGE}:test-latest ${TEST_CACHE_FROM_IMAGES}"
-            export PRIMARY_DOCKER_TAG=$(cat /tmp/workspace/short_version.txt)
-            #if [[ "main" == "<< pipeline.git.branch >>" ]] && [[ "main" != "${PRIMARY_DOCKER_TAG}" ]]; then
-            #  PREV=${PRIMARY_DOCKER_TAG:0:1}
-            #  for A in $(echo ${PRIMARY_DOCKER_TAG:1} | tr "." "\n"); do 
-            #    NOW="$PREV.$A"
-            #    export CACHE_FROM_IMAGES="${CACHE_FROM_IMAGES} ${CACHE_ROOT_IMAGE}:${NOW}"
-            #    PREV=$NOW
-            #  done
-            #fi
             echo "export CACHE_FROM_IMAGES=\"${CACHE_FROM_IMAGES}\"" >> ${BASH_ENV}
             echo "export TEST_CACHE_FROM_IMAGES=\"${TEST_CACHE_FROM_IMAGES}\"" >> ${BASH_ENV}
-            cat ${BASH_ENV} | grep "CACHE"
       - docker/check:
           registry: ${PRIVATE_DOCKER_REGISTRY}
           docker_username: PRIVATE_DOCKER_USERNAME
@@ -108,13 +98,17 @@ jobs:
           dockerfile: Dockerfile
           image: ${CIRCLE_PROJECT_REPONAME}-parent
           tag: latest
-          extra_build_args: "--cache-to type=inline --build-arg PHP_VERSION=${PHP_VERSION}"
+          extra_build_args: >-
+            --cache-to type=inline 
+            --build-arg PHP_VERSION=${PHP_VERSION}
           cache_from: ${CACHE_FROM_IMAGES}
       - docker/build:
           step_name: Build docker image
           dockerfile: src/Dockerfile
           image: ${CIRCLE_PROJECT_REPONAME}
-          extra_build_args: "--cache-to type=inline"
+          extra_build_args: >-
+            --cache-to type=inline 
+            --label "org.opencontainers.image.version=${CIRCLE_SHA1}"
           tag: latest
       - docker/build:
           step_name: Build test image
@@ -124,7 +118,11 @@ jobs:
           image: test-${CIRCLE_PROJECT_REPONAME}
           tag: latest
           cache_from: ${TEST_CACHE_FROM_IMAGES}
-          extra_build_args: --cache-to type=inline --build-arg PHP_VERSION=${PHP_VERSION} --build-arg TEST_SAMPLE_DOMAIN=${TEST_SAMPLE_DOMAIN} --build-arg COMPOSER_VERSION=${COMPOSER_VERSION}
+          extra_build_args: >-
+            --cache-to type=inline 
+            --build-arg PHP_VERSION=${PHP_VERSION} 
+            --build-arg TEST_SAMPLE_DOMAIN=${TEST_SAMPLE_DOMAIN} 
+            --build-arg COMPOSER_VERSION=${COMPOSER_VERSION}
       - run:
           name: Run sanity test
           command: |

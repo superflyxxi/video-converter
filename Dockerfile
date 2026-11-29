@@ -1,5 +1,7 @@
 FROM jrottenberg/ffmpeg:9.0.1-vaapi2404
-LABEL org.opencontainers.image.authors="SuperFlyXXI <superflyxxi@yahoo.com>"
+LABEL 	org.opencontainers.image.authors="SuperFlyXXI <superflyxxi@yahoo.com>" \
+	org.opencontainers.image.source="https://github.com/superflyxxi/video-converter" \
+	org.opencontainers.image.base.name="jrottenberg/ffmpeg:9.0.1-vaapi2404"
 
 # Support bash as the deafult shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
