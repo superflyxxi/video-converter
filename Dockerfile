@@ -1,4 +1,4 @@
-FROM jrottenberg/ffmpeg:9.0.1-vaapi2404
+FROM jrottenberg/ffmpeg:9.1.0-vaapi2404
 LABEL 	org.opencontainers.image.authors="SuperFlyXXI <superflyxxi@yahoo.com>" \
 	org.opencontainers.image.source="https://github.com/superflyxxi/video-converter" \
 	org.opencontainers.image.base.name="jrottenberg/ffmpeg:9.0.1-vaapi2404"
