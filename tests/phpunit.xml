@@ -1,4 +1,4 @@
-<phpunit testdox="true" cacheResult="false">
+<phpunit testdox="true" cacheResult="false" failOnDeprecation="true">
 	<source>
 		<include>
 			<directory>../src</directory>
