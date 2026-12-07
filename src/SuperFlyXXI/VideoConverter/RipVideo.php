@@ -14,7 +14,9 @@ class RipVideo
         $envInput = Options::getInputFile() ?? "";
         $csvRequest = null;
         if (strcasecmp(substr($envInput, - 4), ".csv") === 0) {
-            $csvRequest = new CSVRequest(new SplFileObject($envInput, "r"));
+            $csvFile = new SplFileObject($envInput, "r");
+            $csvFile->setCsvControl(',', '"', '');
+            $csvRequest = new CSVRequest($csvFile);
         } else {
             if (null == $envInput) {
                 $arrFiles = scandir(".");
@@ -25,6 +27,7 @@ class RipVideo
                 "arrFiles" => $arrFiles
             ]);
             $csvFile = new SplTempFileObject();
+            $csvFile->setCsvControl(',', '"', '');
             $csvFile->fputcsv([
                 "filename",
                 "dummy"
