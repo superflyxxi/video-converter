@@ -58,5 +58,6 @@ mkdir -p testResults/junitResults
 mv -v testResults/clover.xml testResults/clover-${CIRCLE_NODE_INDEX}.xml
 mv -v testResults/junit.xml testResults/junitResults/junit-${CIRCLE_NODE_INDEX}.xml
 tar -cjf testResults/coverage.tar.bz2 testResults/coverage
-rm -rfv testResults/coverage
+echo "Removing testResults/coverage"
+rm -rf testResults/coverage
 exit ${EXIT_CODE}
