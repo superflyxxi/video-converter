@@ -112,7 +112,7 @@ class Request
         $req->normalizeAudioQuality = Options::get("normalize-audio-quality", null);
 
         $req->setSubtitleTracks(Options::get("subtitle-tracks", "*"));
-        $req->subtitleFormat = Options::get("subtitle-format", "ass");
+        $req->subtitleFormat = Options::get("subtitle-format", "srt");
         $req->subtitleConversionOutput = Options::get("subtitle-conversion-output", "MERGE");
         $req->subtitleConversionBlacklist = Options::get("subtitle-conversion-blacklist", "|\\~/\`_");
 
