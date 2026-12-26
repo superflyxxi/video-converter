@@ -102,8 +102,8 @@ class Request
         $req->setDeinterlace(Options::get("deinterlace", "false"));
 
         $req->setAudioTracks(Options::get("audio-tracks", "*"));
-        $req->audioFormat = Options::get("audio-format", "ac3");
-        $req->audioQuality = Options::get("audio-quality", "576");
+        $req->audioFormat = Options::get("audio-format", "eac3");
+        $req->audioQuality = Options::get("audio-quality", "960");
         $req->audioSampleRate = Options::get("audio-sample-rate", null);
         $req->audioChannelLayout = Options::get("audio-channel-layout", "");
         $req->setAudioChannelLayoutTracks(Options::get("audio-channel-layout-tracks", "*"));
