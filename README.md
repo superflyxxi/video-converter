@@ -65,7 +65,7 @@ Option (short) | Description | Default | Example
 `--normalize-audio-format` | The desired output audio format for normalized tracks. | --audio-format | `aac`
 `--normalize-audio-quality` | The desired output audio quality based on the `--normalize-audio-format` for normalized tracks. | --audio-quality | `2`
 `--subtitle-tracks` | The input subtitle tracks to convert. | `*` | `1`
-`--subtitle-format` | The desired output subtitle format. | `ass` | `srt`
+`--subtitle-format` | The desired output subtitle format. | `srt` | `ssa`
 `--subtitle-conversion-output` | The mode for which the conversion of image subtitles to srt should be stored. `MERGE`: merge it with the mkv. `FILE`: keep each file separate. | `MERGE` | `FILE`
 `--subtitle-conversion-blacklist` | Characters to blacklist during subtitle conversion. Note: It's best to use single quote around the values when passing argument values. | `` \ |~/`_ `` | `\ |`
 
