@@ -23,7 +23,7 @@ final class AudioTest extends TestSetup
         $probe = $this->probe("Test Channel Mapping.dvd.mkv.mkv");
 
         $this->assertEquals("audio", $probe["streams"][0]["codec_type"], "Stream 0 codec_type");
-        $this->assertEquals("ac3", $probe["streams"][0]["codec_name"], "Steram 0 codec");
+        $this->assertEquals("eac3", $probe["streams"][0]["codec_name"], "Steram 0 codec");
         $this->assertEquals("stereo", $probe["streams"][0]["channel_layout"], "Stream 0 channel_layout");
         $this->assertEquals(2, $probe["streams"][0]["channels"], "Stream 0 channels");
         $this->assertArrayNotHasKey(1, $probe["streams"], "Stream 1 exists");
@@ -71,7 +71,7 @@ final class AudioTest extends TestSetup
             "--normalize-audio-tracks" => 1,
             "--video-tracks" => - 1,
             "--subtitle-tracks" => - 1,
-            "--normalize-audio-format" => "eac3"
+            "--normalize-audio-format" => "ac3"
         ];
         if (null != $channelLayout) {
             $args["--audio-channel-layout"] = $channelLayout;
@@ -85,14 +85,14 @@ final class AudioTest extends TestSetup
         $probe = $this->probe($title . " (2019).dvd.mkv.mkv");
 
         $this->assertEquals("audio", $probe["streams"][0]["codec_type"], "Stream 0 codec_type");
-        $this->assertEquals("ac3", $probe["streams"][0]["codec_name"], "Stream 0 codec");
+        $this->assertEquals(null == $audioFormat ? "eac3" : "ac3", $probe["streams"][0]["codec_name"], "Stream 0 codec");
         $this->assertEquals($channels, $probe["streams"][0]["channels"], "Stream 0 channels");
         $this->assertEquals("48000", $probe["streams"][0]["sample_rate"], "Stream 0 sample_rate");
 
         $this->assertEquals("Normalized Surround 5.1", $probe["streams"][1]["tags"]["title"], "Stream 1 title");
         $this->assertEquals("eng", $probe["streams"][1]["tags"]["language"], "Stream 1 language");
         $this->assertEquals("audio", $probe["streams"][1]["codec_type"], "Stream 1 codec_type");
-        $this->assertEquals("eac3", $probe["streams"][1]["codec_name"], "Stream 1 codec");
+        $this->assertEquals("ac3", $probe["streams"][1]["codec_name"], "Stream 1 codec");
         $this->assertEquals($channels, $probe["streams"][1]["channels"], "Stream 1 channels");
         $this->assertEquals("48000", $probe["streams"][1]["sample_rate"], "Stream 1 sample_rate");
         $this->assertArrayNotHasKey(2, $probe["streams"], "Stream 2 exists");
